@@ -1,0 +1,73 @@
+{
+  "inputs": [
+    {
+      "name": "intact",
+      "word_multiset_matches": true,
+      "failed": [],
+      "accepted": true
+    },
+    {
+      "name": "flipped_sign",
+      "word_multiset_matches": true,
+      "failed": [
+        "equation"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "missing_page",
+      "word_multiset_matches": false,
+      "failed": [
+        "page"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "wrong_reference",
+      "word_multiset_matches": false,
+      "failed": [
+        "citation"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "exchanged_conditions",
+      "word_multiset_matches": true,
+      "failed": [
+        "positive condition",
+        "negative condition"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "omitted_condition",
+      "word_multiset_matches": false,
+      "failed": [
+        "negative condition"
+      ],
+      "accepted": false
+    }
+  ],
+  "accepted": 1,
+  "mutation_detected": 5,
+  "word_multiset_false_accepts": [
+    "flipped_sign",
+    "exchanged_conditions"
+  ],
+  "dag": {
+    "ordered": [
+      "send",
+      "recv",
+      "next"
+    ],
+    "clock_conflicts": [
+      [
+        "send",
+        "recv"
+      ]
+    ],
+    "pAB": 0.5,
+    "product": 0.25,
+    "dependent": true
+  }
+}
